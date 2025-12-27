@@ -11,6 +11,7 @@ services:
       TZ: ${TZ}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     networks:
       - n8n-net
 
@@ -40,6 +41,7 @@ services:
     restart: always
     volumes:
       - ./nginx:/etc/nginx/conf.d
+      - /etc/letsencrypt:/etc/letsencrypt:ro  # use host certs
     depends_on:
       - n8n
     networks:
